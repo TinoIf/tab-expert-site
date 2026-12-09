@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tab Expert · pemutar</title>
+<!-- Pemutar YouTube untuk aplikasi Tab Expert (WebView). Dihosting di situs sungguhan supaya YouTube
+     menerima asal (origin/referer) pemutar; tanpa ini video tertanam bisa hitam atau galat 152/153. -->
+<style>html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;inset:0;width:100%;height:100%}</style>
+</head><body><div id="p"></div><script>
+var q=new URLSearchParams(location.search),vid=(q.get('v')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,11);
+var A=window.Android||{ready:function(){},error:function(){},time:function(){}};
+var player;
+var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.body.appendChild(s);
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('p',{videoId:vid,host:'https://www.youtube.com',
+    playerVars:{playsinline:1,rel:0,modestbranding:1,enablejsapi:1,origin:location.origin,start:parseInt(q.get('t')||'0',10)||0},
+    events:{onReady:function(){A.ready()},onError:function(e){A.error(e.data)}}});
+  setInterval(function(){try{if(player&&player.getCurrentTime){A.time(player.getCurrentTime(),player.getDuration()||0,player.getPlayerState())}}catch(e){}},100);
+}
+</script></body></html>
