@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Expert · Dengar. Baca. Mainkan.</title>
+<meta name="description" content="Tab Expert: aplikasi Android untuk gitaris berlatih melodi dengan TAB. Ulik lagu, latihan terarah, tempo dan metronom.">
+<meta name="theme-color" content="#0b0a10">
+<meta property="og:title" content="Tab Expert · Dengar. Baca. Mainkan.">
+<meta property="og:description" content="Aplikasi Android untuk gitaris berlatih melodi dari pemula sampai mahir.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237a5cff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a10;--surface:#15131d;--surface2:#211e2c;--line:#322d40;--text:#fff;--muted:#a7a1ba;--hl:#d9f26a;--onhl:#0b0a10;--accent:#b4a4ff;--bend:#ff5a4e;--slide:#39d98a;--vib:#6e8bff;--a1:#ff3b30;--a2:#2bd96b;--a3:#4c6bff;--a4:#9b5cff;
+--f-title:'Unbounded',system-ui,sans-serif;--f-body:'Instrument Sans',system-ui,sans-serif;--f-mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--f-body);overflow-x:hidden;-webkit-text-size-adjust:100%}
+body:after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.3;animation:float 18s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:var(--a1);top:-32vmax;left:-28vmax}
+.aura i:nth-child(2){background:var(--a2);top:25vmax;right:-45vmax;animation-delay:-5s;animation-duration:15s}
+.aura i:nth-child(3){background:var(--a3);bottom:-38vmax;left:-22vmax;animation-delay:-9s;animation-duration:19s}
+.aura i:nth-child(4){background:var(--a4);bottom:0;right:-40vmax;animation-delay:-3s;animation-duration:14s}
+@keyframes float{to{transform:translate(8vmax,-6vmax) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.aura i{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{max-width:1040px}}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px var(--f-title)}
+.logo{width:44px;height:28px;border-radius:14px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a4));position:relative;flex:none}
+.logo:before{content:"";position:absolute;left:8px;right:12px;top:9px;height:10px;background:linear-gradient(#0b0a10,#0b0a10) 0 0/100% 1.5px no-repeat,linear-gradient(#0b0a10,#0b0a10) 0 4px/100% 1.5px no-repeat,linear-gradient(#0b0a10,#0b0a10) 0 8px/100% 1.5px no-repeat}
+.logo:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;right:9px;top:11px;box-shadow:0 0 8px #fff}
+.nav-dl{font:600 13px var(--f-body);color:var(--text);text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(33,30,44,.7)}
+.overline{font:600 11px var(--f-mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.hero{display:grid;gap:36px;padding:28px 0 20px}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:56px 0 40px}}
+h1{font:700 42px/1.08 var(--f-title);margin:14px 0 16px;letter-spacing:-.8px}
+@media(min-width:900px){h1{font-size:56px}}
+h1 em,h2 em{font-style:normal;color:var(--hl)}
+.lead{color:var(--muted);font-size:17px;max-width:44ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font:600 16px var(--f-body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-hl{background:var(--hl);color:var(--onhl);box-shadow:0 8px 32px rgba(217,242,106,.28)}
+.btn-ghost{background:rgba(33,30,44,.7);color:var(--text);border:1px solid var(--line)}
+.btn svg{width:20px;height:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta .btn-hl{flex:1 1 100%}
+@media(min-width:480px){.cta .btn-hl{flex:0 0 auto}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 12px var(--f-mono);color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(21,19,29,.6)}
+.chip b{color:var(--hl);font-weight:600}
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0}
+.stage:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));filter:blur(60px);opacity:.45;top:50%;left:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:262px;border-radius:40px;padding:9px;background:#1b1826;border:1px solid #3a3450;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.screen{border-radius:32px;background:var(--bg);overflow:hidden;padding:18px 14px 0;min-height:480px;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px;height:16px;border-radius:9px;background:#000}
+.scr-top{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.scr-top .overline{font-size:9px}
+.pill{font:600 10px var(--f-mono);padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.scr h4{font:700 19px/1.15 var(--f-title);margin:10px 0 12px}
+.scr h4 em{font-style:normal;color:var(--hl)}
+.scr svg{width:100%;display:block}
+.scr-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;display:flex;align-items:center;gap:10px;font-size:11px}
+.scr-card i{width:26px;height:26px;border-radius:50%;flex:none}
+.scr-card small{display:block;color:var(--muted);font-size:10px}
+.bar{height:5px;border-radius:3px;background:var(--surface2);margin-top:5px;overflow:hidden}
+.bar u{display:block;height:100%;width:62%;background:var(--hl);border-radius:3px}
+.dock{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font:600 10px var(--f-mono);color:var(--muted)}
+.dock .play{width:38px;height:38px;border-radius:50%;background:var(--hl);display:grid;place-items:center}
+.dock .play:before{content:"";border-left:11px solid var(--onhl);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+/* sections */
+section{padding:44px 0}
+h2{font:700 28px/1.15 var(--f-title);margin:10px 0 22px;letter-spacing:-.4px}
+@media(min-width:900px){h2{font-size:36px}}
+.bento{display:grid;gap:12px}
+@media(min-width:640px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.bento{grid-template-columns:repeat(4,1fr)}.big{grid-column:span 2}.wide{grid-column:span 4}}
+.card{background:rgba(21,19,29,.85);border:1px solid var(--line);border-radius:28px;padding:22px;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.card h3{font:600 16px/1.25 var(--f-title);margin:14px 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--surface2);border:1px solid var(--line)}
+.tag{font:600 11px var(--f-mono);letter-spacing:1px;text-transform:uppercase}
+.big svg{width:100%;margin-top:16px;display:block}
+.tech{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tech span{font:600 11px var(--f-mono);padding:5px 11px;border-radius:999px;border:1px solid}
+.sec-note{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* steps */
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:s;background:rgba(21,19,29,.85);border:1px solid var(--line);border-radius:28px;padding:20px;position:relative}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--hl);color:var(--onhl);font:700 16px var(--f-title);margin-bottom:14px}
+.steps b{display:block;font:600 15px var(--f-title);margin-bottom:6px}
+.steps span{color:var(--muted);font-size:14px;display:block}
+.note{margin-top:14px;border-radius:22px;padding:16px 18px;background:rgba(33,30,44,.85);border:1px solid var(--line);color:var(--muted);font-size:14px}
+.note b{color:var(--text)}
+/* download */
+.dl{text-align:center;border:1px solid var(--line);border-radius:36px;padding:44px 22px;background:radial-gradient(circle at 20% 0%,rgba(255,59,48,.18),transparent 50%),radial-gradient(circle at 85% 100%,rgba(155,92,255,.25),transparent 55%),var(--surface)}
+.dl h2{margin-bottom:10px}
+.dl p{color:var(--muted);max-width:40ch;margin:0 auto 24px}
+.dl .btn{min-height:64px;font-size:18px;padding:0 40px}
+footer{padding:28px 0 110px;color:var(--muted);font-size:13px;margin-top:20px}
+footer b{color:var(--text)}
+/* sticky bar */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(21,19,29,.9);border:1px solid var(--line);backdrop-filter:blur(14px);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:520px;margin:0 auto}
+.sticky.on{transform:none}
+.sticky span{font:600 13px var(--f-title)}
+.sticky .btn{min-height:44px;padding:0 20px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<nav><div class="brand"><span class="logo" aria-hidden="true"></span>tab expert</div><a class="nav-dl" href="#unduh" data-dl-nav>Unduh</a></nav>
+
+<main>
+<div class="hero" id="atas">
+  <div>
+    <div class="overline">Aplikasi Android untuk gitaris</div>
+    <h1>Dengar.<br>Baca.<br><em>Mainkan.</em></h1>
+    <p class="lead">Ulik lagu jadi TAB, lalu latih nada demi nada dengan tempo yang kamu atur sendiri. Dari pemula sampai mahir.</p>
+    <div class="cta">
+      <a class="btn btn-hl" href="#unduh" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-dl-label>Unduh APK</span></a>
+      <a class="btn btn-ghost" href="#fitur">Lihat fitur</a>
+    </div>
+    <div class="chips"><span class="chip">Android</span><span class="chip">Gratis</span><span class="chip" id="versi">versi uji</span><span class="chip">Tanpa iklan</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone"><div class="screen scr"><span class="notch"></span>
+      <div class="scr-top"><span class="overline">Latihan · Main</span><span class="pill">♩ 70%</span></div>
+      <h4>Pentatonik <em>Box 1</em></h4>
+      <svg viewBox="0 0 230 112">
+        <g stroke="#322d40" stroke-width="1"><line x1="6" x2="224" y1="12" y2="12"/><line x1="6" x2="224" y1="28" y2="28"/><line x1="6" x2="224" y1="44" y2="44"/><line x1="6" x2="224" y1="60" y2="60"/><line x1="6" x2="224" y1="76" y2="76"/><line x1="6" x2="224" y1="92" y2="92"/><line x1="6" x2="6" y1="12" y2="92"/><line x1="224" x2="224" y1="12" y2="92"/><line x1="115" x2="115" y1="12" y2="92"/></g>
+        <g font-family="Geist Mono,monospace" font-weight="600" font-size="12" text-anchor="middle" fill="#fff">
+          <rect x="30" y="64" width="22" height="20" rx="6" fill="#d9f26a"/><text x="41" y="79" fill="#0b0a10">5</text>
+          <text x="72" y="79">8</text><text x="100" y="63">5</text><text x="140" y="63">7</text><text x="168" y="47">5</text><text x="200" y="47">8</text>
+        </g>
+        <g font-family="Geist Mono,monospace" font-size="9" font-weight="600" text-anchor="middle"><text x="168" y="8" fill="#ff5a4e">full ↑</text><text x="200" y="8" fill="#6e8bff">~~</text></g>
+      </svg>
+      <div class="scr-card"><i style="background:#39d98a"></i><div>Nada 3 · tepat<small>Hijau = benar, merah = coba lagi</small></div></div>
+      <div class="scr-card"><i style="background:linear-gradient(135deg,#ff3b30,#9b5cff)"></i><div style="flex:1">Lick 4 dari 10<div class="bar"><u></u></div></div></div>
+      <div class="dock"><span>70%</span><span>A–B</span><span class="play"></span><span>FRET</span><span>VOL</span></div>
+    </div></div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="overline">Fitur utama</div>
+  <h2>Satu aplikasi untuk <em>berlatih</em> dengan benar</h2>
+  <div class="bento">
+    <div class="card big">
+      <span class="tag" style="color:var(--bend)">Ulik</span>
+      <h3>Dari audio jadi TAB, lengkap dengan teknik</h3>
+      <p>Impor rekaman atau rekam lewat mikrofon. Tab Expert menulis nada per senar dan fret, plus bend, slide, dan vibrato.</p>
+      <div class="tech"><span style="color:var(--bend);border-color:var(--bend)">bend</span><span style="color:var(--slide);border-color:var(--slide)">slide</span><span style="color:var(--vib);border-color:var(--vib)">vibrato</span></div>
+    </div>
+    <div class="card big">
+      <span class="tag" style="color:var(--hl)">Main</span>
+      <h3>Latihan dengan TAB berjalan</h3>
+      <p>Ikuti playhead, dengar contoh, lalu mainkan. Setiap nada dinilai hijau, kuning, atau merah supaya kamu tahu mana yang perlu diulang.</p>
+    </div>
+    <div class="card"><div class="ic">🎓</div><h3 style="color:var(--a2)">Belajar</h3><p>3 jalur, 9 modul, 10 lick pentatonik bawaan. Lihat, Hafal, Main, Cek.</p></div>
+    <div class="card"><div class="ic">⏱</div><h3 style="color:var(--vib)">Tempo</h3><p>50–100% tanpa mengubah nada. Loop A–B untuk bagian sulit.</p></div>
+    <div class="card"><div class="ic">🥁</div><h3 style="color:var(--slide)">Metronom</h3><p>Metronom dan iringan selalu mengikuti BPM pilihanmu.</p></div>
+    <div class="card"><div class="ic">📁</div><h3 style="color:var(--accent)">Koleksi</h3><p>Simpan proyek dan lick di HP. Tetap jalan tanpa internet.</p></div>
+    <div class="card wide"><div class="ic">👤</div><h3 style="color:var(--a4)">Profil</h3><p>Pilih mode Gelap atau Terang dan pantau kemajuan latihanmu dalam satu tempat.</p></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="overline">Cara pasang</div>
+  <h2>Pasang dalam <em>4 langkah</em></h2>
+  <ol class="steps">
+    <li><b>Unduh APK</b><span>Tekan tombol Unduh. Berkas masuk ke folder Unduhan.</span></li>
+    <li><b>Buka berkasnya</b><span>Ketuk notifikasi unduhan atau buka lewat aplikasi Berkas.</span></li>
+    <li><b>Izinkan sumber tidak dikenal</b><span>Jika muncul peringatan, ketuk Setelan lalu aktifkan "Izinkan dari sumber ini".</span></li>
+    <li><b>Pasang dan buka</b><span>Ketuk Pasang, tunggu selesai, lalu buka Tab Expert.</span></li>
+  </ol>
+  <p class="note"><b>Kenapa ada peringatan?</b> Aplikasi dibagikan langsung sebagai berkas APK, belum lewat Play Store, jadi Android meminta izin tambahan. Setelah terpasang, izin itu boleh dimatikan lagi.</p>
+</section>
+
+<section id="unduh">
+  <div class="dl">
+    <div class="overline">Siap mencoba?</div>
+    <h2>Unduh <em>Tab Expert</em></h2>
+    <p id="dl-desc">Versi uji, terus diperbarui. Selalu ambil dari halaman ini untuk versi terbaru.</p>
+    <a class="btn btn-hl" href="#unduh" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-dl-label>Unduh APK</span></a>
+    <p id="dl-status" style="margin:14px auto 0;font:500 12px var(--f-mono)"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Tab Expert</b> dibuat oleh Maglon Martino Tasesab sebagai bagian dari tugas akhir (skripsi): transkripsi audio gitar ke tablature beserta teknik bermainnya.</p>
+  <p style="margin-top:8px">Pertanyaan atau masukan: hubungi pembuat langsung di pameran.</p>
+</footer>
+</div>
+
+<div class="sticky" id="sticky"><span>tab expert</span><a class="btn btn-hl" href="#unduh" data-dl><span data-dl-label>Unduh APK</span></a></div>
+
+<script>
+/* ===== PENGATURAN: ganti di sini saja =====
+   APK_URL : tautan unduh (mis. GitHub Releases). Satu variabel ini mengubah SEMUA tombol Unduh.
+             Kosongkan ("") jika belum ada: tombol menampilkan "segera hadir".
+   VERSI   : teks versi pada label di atas. */
+const CONFIG = {
+  APK_URL: "",
+  VERSI: "versi uji"
+};
+(function(){
+  var st=document.getElementById('dl-status');
+  document.getElementById('versi').textContent=CONFIG.VERSI;
+  document.querySelectorAll('[data-dl]').forEach(function(b){
+    if(CONFIG.APK_URL){b.href=CONFIG.APK_URL;b.setAttribute('download','');}
+    else{b.querySelectorAll('[data-dl-label]').forEach(function(l){l.textContent='APK segera hadir';});
+      b.addEventListener('click',function(e){e.preventDefault();document.getElementById('unduh').scrollIntoView({behavior:'smooth'});st.textContent='Tautan unduh sedang disiapkan. Coba lagi sebentar lagi.';});}
+  });
+  var nav=document.querySelector('[data-dl-nav]');
+  if(CONFIG.APK_URL){nav.href=CONFIG.APK_URL;}
+  var sticky=document.getElementById('sticky'),hero=document.getElementById('atas'),dl=document.getElementById('unduh');
+  function chk(){var y=window.scrollY,hb=hero.offsetTop+hero.offsetHeight-120,db=dl.offsetTop-window.innerHeight+160;sticky.classList.toggle('on',y>hb&&y<db);}
+  addEventListener('scroll',chk,{passive:true});chk();
+})();
+</script>
+</body>
+</html>
