@@ -1,10 +1,11 @@
 {
-  "versionCode": 3,
-  "versionName": "v1.2.0",
+  "versionCode": 4,
+  "versionName": "v1.3.0",
   "notes": [
-    "Edit nada di hasil Ulik: ubah, tambah, hapus, dan urungkan.",
-    "Pemberitahuan otomatis saat ada versi baru.",
-    "Catatan: hasil model masih dalam pengembangan, cek ulang dan perbaiki lewat Edit nada.",
-    "Mulai versi ini, update berikutnya bisa dipasang tanpa menghapus aplikasi."
+    "Tuning gitar baru di Belajar: jarum sen, gambar senar sampai fret 0, mode otomatis atau pilih senar.",
+    "Peta belajar: Lihat semua modul dalam satu jalur dari atas ke bawah.",
+    "Bilah analisis kecil di atas menu, bisa diperkecil, dan tetap terlihat di halaman lain.",
+    "Suara contoh gitar lebih tepat nada, edit chord, dan judul PDF lebih rapi.",
+    "Perbaikan: pencarian YouTube, keyboard di Setelan, dan tata letak kecil lainnya."
   ]
 }
