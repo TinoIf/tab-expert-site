@@ -184,6 +184,21 @@ footer b{color:var(--text)}
   <p class="note"><b>Kenapa ada peringatan?</b> Aplikasi dibagikan langsung sebagai berkas APK, belum lewat Play Store, jadi Android meminta izin tambahan. Setelah terpasang, izin itu boleh dimatikan lagi.</p>
 </section>
 
+<section id="update">
+  <div class="overline">Cara update</div>
+  <h2>Pasang versi baru <em>di atas versi lama</em></h2>
+  <ol class="steps">
+    <li><b>Lihat pemberitahuan</b><span>Saat ada versi baru, aplikasi menampilkan pop up "Versi baru tersedia" ketika dibuka. Ketuk Buka web.</span></li>
+    <li><b>Unduh APK terbaru</b><span>Tekan tombol Unduh di halaman ini.</span></li>
+    <li><b>Pasang langsung</b><span>Buka berkasnya lalu ketuk Perbarui. Tidak perlu menghapus aplikasi lama; koleksi dan progres di HP tetap ada.</span></li>
+  </ol>
+  <div id="notes-wrap" class="note" hidden>
+    <b>Yang baru di <span id="notes-ver"></span>:</b>
+    <ul id="notes" style="margin:6px 0 0;padding-left:20px"></ul>
+  </div>
+  <p class="note"><b>Satu kali saja: pindah dari v1.1.0 atau lebih lama.</b> Versi lama ditandatangani dengan kunci berbeda, jadi Android menolak memasangnya di atas versi lama ("Aplikasi tidak terpasang"). Hapus dulu aplikasi lama, lalu pasang yang baru. Koleksi dan progres di HP ikut terhapus; jika ingin menyimpannya, login di Profil → Setelan dan tekan Sinkronkan sebelum menghapus. Mulai v1.2.0, update berikutnya bisa langsung dipasang tanpa menghapus.</p>
+</section>
+
 <section id="unduh">
   <div class="dl">
     <div class="overline">Siap mencoba?</div>
@@ -207,7 +222,9 @@ footer b{color:var(--text)}
 /* ===== PENGATURAN: ganti di sini saja =====
    APK_URL : tautan unduh (mis. GitHub Releases). Satu variabel ini mengubah SEMUA tombol Unduh.
              Kosongkan ("") jika belum ada: tombol menampilkan "segera hadir".
-   VERSI   : teks versi pada label di atas. */
+   VERSI   : teks versi cadangan; yang tampil diambil dari update.json (versionName).
+   RILIS BARU: unggah tab-expert.apk ke GitHub Release baru, lalu ubah update.json
+   (versionCode = versionCode aplikasi, versionName, notes). Aplikasi lama akan menampilkan pop up. */
 const CONFIG = {
   APK_URL: "https://github.com/TinoIf/tab-expert-site/releases/latest/download/tab-expert.apk",
   VERSI: "v1.1.0"
@@ -215,6 +232,17 @@ const CONFIG = {
 (function(){
   var st=document.getElementById('dl-status');
   document.getElementById('versi').textContent=CONFIG.VERSI;
+  // update.json = sumber yang sama dengan pop up di aplikasi: versi dan catatan versi diambil dari sini
+  fetch('update.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(u){
+    if(!u)return;
+    if(u.versionName)document.getElementById('versi').textContent=u.versionName;
+    if(u.notes&&u.notes.length){
+      var ul=document.getElementById('notes');
+      u.notes.forEach(function(n){var li=document.createElement('li');li.textContent=n;ul.appendChild(li);});
+      document.getElementById('notes-ver').textContent=u.versionName||'';
+      document.getElementById('notes-wrap').hidden=false;
+    }
+  }).catch(function(){});
   document.querySelectorAll('[data-dl]').forEach(function(b){
     if(CONFIG.APK_URL){b.href=CONFIG.APK_URL;b.setAttribute('download','');}
     else{b.querySelectorAll('[data-dl-label]').forEach(function(l){l.textContent='APK segera hadir';});
