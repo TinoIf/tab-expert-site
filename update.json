@@ -1,8 +1,10 @@
 {
-  "versionCode": 2,
-  "versionName": "v1.1.0",
+  "versionCode": 3,
+  "versionName": "v1.2.0",
   "notes": [
-    "YouTube tampil di aplikasi, Ulik tetap jalan saat pindah halaman, cari YouTube lebih rapi.",
-    "Kartu level di Profil, TAB panjang lebih mulus, label chord dan teknik dipisah."
+    "Edit nada di hasil Ulik: ubah, tambah, hapus, dan urungkan.",
+    "Pemberitahuan otomatis saat ada versi baru.",
+    "Catatan: hasil model masih dalam pengembangan, cek ulang dan perbaiki lewat Edit nada.",
+    "Mulai versi ini, update berikutnya bisa dipasang tanpa menghapus aplikasi."
   ]
 }
